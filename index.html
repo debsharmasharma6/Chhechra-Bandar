@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chhechra Bandar Team</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        :root {
+            --primary-color: #8E2DE2;
+            --secondary-color: #4A00E0;
+            --background-color: #101010;
+            --card-background: #1d1d1d;
+            --text-color: #f0f0f0;
+            --footer-text-color: #888;
+        }
+
+        body {
+            font-family: 'Tiro Bangla', serif;
+            margin: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        /* Main Container for Mobile View */
+        .mobile-container {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--background-color);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+        }
+
+        .content-wrapper {
+            padding: 25px;
+        }
+
+        /* Image Gallery Layout */
+        .gallery-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .top-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .image-card {
+            background-color: var(--card-background);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.3s ease;
+            /* ক্লিকে কোনো কালার হাইলাইট হবে না */
+            outline: none; 
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-card.portrait {
+            flex: 1; /* দুটি কার্ডকে সমান জায়গা দেবে */
+        }
+        
+        .image-card.landscape {
+            width: 100%; /* নিচের কার্ডটি পুরো জায়গা নেবে */
+        }
+
+        .image-card img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        
+        /* ছবির সাইজ ঠিক করার জন্য */
+        .portrait img {
+            aspect-ratio: 9 / 16;
+        }
+        
+        .landscape img {
+            aspect-ratio: 16 / 9;
+        }
+
+        .card-name {
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        /* কাঁপার অ্যানিমেশন */
+        .shake-animation {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 40px 0 20px;
+            color: var(--text-color);
+            font-style: italic;
+        }
+
+        /* Social & Contact Icons */
+        .icon-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .icon-link {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        
+        .icon-link:hover {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        .icon-link img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        /* Location Section */
+        .map-image-link {
+            display: block;
+            margin-top: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .map-image-link:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(42, 117, 252, 0.3);
+        }
+        .map-image {
+            width: 100%;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #2a2a2a;
+            color: var(--footer-text-color);
+        }
+
+        footer p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="mobile-container">
+    <div class="content-wrapper">
+
+        <main class="gallery-layout">
+            <div class="top-row">
+                <div class="image-card portrait">
+                    <img src="https://i.ibb.co/DP6mFqKS/IMG-20251007-213426.jpg" alt="Sanjit Sarkar">
+                    <p class="card-name">Sanjit Sarkar</p>
+                </div>
+                <div class="image-card portrait">
+                    <img src="https://i.ibb.co/Q3SXY5hH/20251007-215440.jpg" alt="Tagar Sarkar">
+                    <p class="card-name">Tagar Sarkar</p>
+                </div>
+            </div>
+
+            <div class="image-card landscape">
+                <img src="https://i.ibb.co/QGvQRtN/IMG-20251007-213010.jpg" alt="Chhechra Bandar">
+                <p class="card-name">Chhechra Bandar</p>
+            </div>
+        </main>
+
+        <section>
+            <h2 class="section-title">Social</h2>
+            <div class="icon-container">
+                <a href="https://www.facebook.com/share/17Rm77R1ZY/" target="_blank" class="icon-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook">
+                </a>
+                <a href="https://youtube.com/@chhechrabandar?si=AgnuecTSKOFfPU4u" target="_blank" class="icon-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/1024px-YouTube_full-color_icon_%282017%29.svg.png" alt="YouTube">
+                </a>
+                <a href="https://whatsapp.com/channel/0029VbBFn358qIzlnnvzhh3m" target="_blank" class="icon-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+                </a>
+            </div>
+        </section>
+        
+        <section>
+            <h2 class="section-title">Contact</h2>
+             <div class="icon-container">
+                <a href="https://whatsapp.com/channel/0029VbBFn358qIzlnnvzhh3m" target="_blank" class="icon-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+                </a>
+                <a href="https://whatsapp.com/channel/0029VbBFn358qIzlnnvzhh3m" target="_blank" class="icon-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Location</h2>
+            <a href="https://maps.app.goo.gl/2XXQPvJ5bhMgTGACA" target="_blank" class="map-image-link">
+                <img src="https://i.ibb.co/MDPhKswG/IMG-20251007-211140.jpg" alt="Location Map" class="map-image">
+            </a>
+        </section>
+
+        <footer>
+            <p>Copyright 2025 chhechrabandar</p>
+            <p>About D_Sharma</p>
+        </footer>
+
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const imageCards = document.querySelectorAll('.image-card');
+
+        imageCards.forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.remove('shake-animation');
+                void card.offsetWidth; // Trigger a reflow
+                card.classList.add('shake-animation');
+
+                setTimeout(() => {
+                    card.classList.remove('shake-animation');
+                }, 500); // Animation duration
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
