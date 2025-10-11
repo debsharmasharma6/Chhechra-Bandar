@@ -1,18 +1,23 @@
 {
   "name": "Chhechra Bandar Team",
   "short_name": "CB Team",
+  "description": "Official page for the Chhechra Bandar Team, featuring members and social links.",
+  
   "start_url": ".",
-  "id": "/?app=chhechra-bandar-team",
+  "scope": ".",
   "display": "standalone",
+  "orientation": "portrait",
+  
   "background_color": "#101010",
   "theme_color": "#8E2DE2",
-  "orientation": "portrait",
-  "description": "Official page for Chhechra Bandar Team.",
+  
+  "id": "/?app=chhechra-bandar-team",
   "categories": [
     "entertainment",
     "social"
   ],
-  "icons": [ 
+
+  "icons": [
     {
       "src": "https://pub-1c1ee5cfcd4e4f979f7b377f41190793.r2.dev/icon_192.png",
       "sizes": "192x192",
@@ -22,21 +27,25 @@
     {
       "src": "https://pub-1c1ee5cfcd4e4f979f7b377f41190793.r2.dev/icon_512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
-   ],
+  ],
+
   "screenshots": [
     {
       "src": "https://i.ibb.co/DP6mFqKS/IMG-20251007-213426.jpg",
       "type": "image/jpeg",
       "sizes": "1080x1920",
-      "form_factor": "narrow"
+      "form_factor": "narrow",
+      "label": "Sanjit Sarkar's Profile"
     },
     {
       "src": "https://i.ibb.co/Q3SXY5hH/20251007-215440.jpg",
       "type": "image/jpeg",
       "sizes": "1080x1920",
-      "form_factor": "narrow"
+      "form_factor": "narrow",
+      "label": "Tagar Sarkar's Profile"
     }
   ]
 }
