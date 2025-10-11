@@ -10,6 +10,15 @@
     
     <link rel="manifest" href="manifest.json">
     
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script>
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function(OneSignal) {
+        await OneSignal.init({
+          appId: "3a8e06bf-f1af-4118-9721-96eb3101895d",
+        });
+      });
+    </script>
     <style>
         /* General Styles */
         :root {
@@ -68,7 +77,6 @@
             cursor: pointer;
             text-align: center;
             transition: transform 0.3s ease;
-            /* ক্লিকে কোনো কালার হাইলাইট হবে না */
             outline: none; 
             -webkit-tap-highlight-color: transparent;
         }
@@ -78,11 +86,11 @@
         }
 
         .image-card.portrait {
-            flex: 1; /* দুটি কার্ডকে সমান জায়গা দেবে */
+            flex: 1;
         }
         
         .image-card.landscape {
-            width: 100%; /* নিচের কার্ডটি পুরো জায়গা নেবে */
+            width: 100%;
         }
 
         .image-card img {
@@ -92,7 +100,6 @@
             pointer-events: none;
         }
         
-        /* ছবির সাইজ ঠিক করার জন্য */
         .portrait img {
             aspect-ratio: 9 / 16;
         }
@@ -107,7 +114,6 @@
             font-weight: 600;
         }
         
-        /* কাঁপার অ্যানিমেশন */
         .shake-animation {
             animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
         }
@@ -119,7 +125,6 @@
             40%, 60% { transform: translate3d(4px, 0, 0); }
         }
 
-        /* Section Title */
         .section-title {
             text-align: center;
             font-size: 2rem;
@@ -129,7 +134,6 @@
             font-style: italic;
         }
 
-        /* Social & Contact Icons */
         .icon-container {
             display: flex;
             justify-content: center;
@@ -151,7 +155,6 @@
             border-radius: 50%;
         }
 
-        /* Location Section */
         .map-image-link {
             display: block;
             margin-top: 20px;
@@ -168,7 +171,6 @@
             display: block;
         }
 
-        /* Footer */
         footer {
             text-align: center;
             margin-top: 40px;
@@ -256,12 +258,12 @@
         imageCards.forEach(card => {
             card.addEventListener('click', () => {
                 card.classList.remove('shake-animation');
-                void card.offsetWidth; // Trigger a reflow
+                void card.offsetWidth;
                 card.classList.add('shake-animation');
 
                 setTimeout(() => {
                     card.classList.remove('shake-animation');
-                }, 500); // Animation duration
+                }, 500);
             });
         });
     });
