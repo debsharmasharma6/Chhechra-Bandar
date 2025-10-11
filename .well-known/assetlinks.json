@@ -1,0 +1,9 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.chhechra.bandar.vercel.app",
+    "sha256_cert_fingerprints":
+    ["33:63:34:f7:1d:37:58:54:9e:e9:3c:c8:06:4d:6a:b8:7c:da:d7:32:bd:4b:e3:da:f6:58:5a:eb:1f:15:1d:45"]
+  }
+}]
