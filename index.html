@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chhechra Bandar Team</title>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+    
     <link rel="manifest" href="manifest.json">
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
     <style>
         /* General Styles */
         :root {
@@ -250,28 +250,27 @@
 </div>
 
 <script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            // "your-repository-name" এর জায়গায় আপনার GitHub রিপোজিটরির আসল নাম লিখেছেন কিনা তা নিশ্চিত করুন
-            navigator.serviceWorker.register('/your-repository-name/sw.js') 
-                .then(registration => {
-                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
-                })
-                .catch(err => {
-                    console.log('ServiceWorker registration failed: ', err);
-                });
+    document.addEventListener('DOMContentLoaded', () => {
+        const imageCards = document.querySelectorAll('.image-card');
+
+        imageCards.forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.remove('shake-animation');
+                void card.offsetWidth; // Trigger a reflow
+                card.classList.add('shake-animation');
+
+                setTimeout(() => {
+                    card.classList.remove('shake-animation');
+                }, 500); // Animation duration
+            });
         });
-    }
+    });
 </script>
-    
-
-
 
 <script>
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            // "your-repository-name" এর জায়গায় আপনার GitHub রিপোজিটরির আসল নাম লিখুন
-            navigator.serviceWorker.register('/your-repository-name/sw.js') 
+            navigator.serviceWorker.register('/Chhechra-Bandar/sw.js')
                 .then(registration => {
                     console.log('ServiceWorker registration successful with scope: ', registration.scope);
                 })
@@ -281,8 +280,7 @@
         });
     }
 </script>
-    
-    
-    
+
 </body>
 </html>
+
