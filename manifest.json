@@ -2,21 +2,35 @@
   "name": "Chhechra Bandar Team",
   "short_name": "CB Team",
   "description": "Official page for the Chhechra Bandar Team, featuring members and social links.",
-  
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "orientation": "portrait",
-  
   "background_color": "#101010",
   "theme_color": "#8E2DE2",
-  
   "id": "/?app=chhechra-bandar-team",
   "categories": [
     "entertainment",
     "social"
   ],
-
+  "shortcuts": [
+    {
+      "name": "Social Links",
+      "short_name": "Social",
+      "description": "View our social media profiles",
+      "url": "/#social",
+      "icons": [{ "src": "/images/icons/icon-96x96.png", "sizes": "96x96" }]
+    }
+  ],
+  "share_target": {
+    "action": "/share-target/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
   "icons": [
     {
       "src": "https://pub-1c1ee5cfcd4e4f979f7b377f41190793.r2.dev/icon_192.png",
@@ -31,7 +45,6 @@
       "purpose": "any"
     }
   ],
-
   "screenshots": [
     {
       "src": "https://i.ibb.co/DP6mFqKS/IMG-20251007-213426.jpg",
