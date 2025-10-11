@@ -1,31 +1,36 @@
-// A simple service worker for caching static assets
+// Google Workbox লাইব্রেরি ইম্পোর্ট করা হচ্ছে
+importScripts('https://storage.googleapis.com/workbox-cdn/releases/6.4.1/workbox-sw.js');
 
-const CACHE_NAME = 'chhechra-bandar-v1';
-const urlsToCache = [
-  '/',
-  '/index.html'
-];
+// Workbox ব্যবহার করে ক্যাশিং রুট সেট আপ করা হচ্ছে
+workbox.routing.registerRoute(
+  // ক্যাশ করার নিয়ম: নেভিগেশন রিকোয়েস্ট (যেমন: index.html)
+  ({ request }) => request.mode === 'navigate',
+  // ক্যাশিং স্ট্র্যাটেজি: StaleWhileRevalidate
+  // এটি প্রথমে ক্যাশ থেকে দেখাবে এবং ব্যাকগ্রাউন্ডে নতুন ডেটার জন্য নেটওয়ার্ক চেক করবে।
+  new workbox.strategies.StaleWhileRevalidate({
+    cacheName: 'pwabuilder-pages',
+  })
+);
 
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => {
-        console.log('Opened cache');
-        return cache.addAll(urlsToCache);
-      })
-  );
-});
+workbox.routing.registerRoute(
+  // ক্যাশ করার নিয়ম: ছবি (jpg, jpeg, png, etc.)
+  ({ request }) => request.destination === 'image',
+  // ক্যাশিং স্ট্র্যাটেজি: CacheFirst
+  // একবার ক্যাশ হয়ে গেলে, নেটওয়ার্ক চেক না করে সরাসরি ক্যাশ থেকেই লোড হবে।
+  new workbox.strategies.CacheFirst({
+    cacheName: 'pwabuilder-images',
+    plugins: [
+      new workbox.expiration.ExpirationPlugin({
+        maxEntries: 60, // সর্বোচ্চ ৬০টি ছবি ক্যাশ করা হবে
+        maxAgeSeconds: 30 * 24 * 60 * 60, // ৩০ দিন পর্যন্ত ক্যাশে থাকবে
+      }),
+    ],
+  })
+);
 
-self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.match(event.request)
-      .then(response => {
-        // Cache hit - return response
-        if (response) {
-          return response;
-        }
-        return fetch(event.request);
-      }
-    )
-  );
+// Service worker-কে দ্রুত অ্যাক্টিভেট করার জন্য
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
