@@ -2,11 +2,16 @@
   "name": "Chhechra Bandar Team",
   "short_name": "CB Team",
   "start_url": ".",
+  "id": "/?app=chhechra-bandar-team",
   "display": "standalone",
   "background_color": "#101010",
   "theme_color": "#8E2DE2",
   "orientation": "portrait",
   "description": "Official page for Chhechra Bandar Team.",
+  "categories": [
+    "entertainment",
+    "social"
+  ],
   "icons": [ 
     {
       "src": "https://pub-1c1ee5cfcd4e4f979f7b377f41190793.r2.dev/icon_192.png",
