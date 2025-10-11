@@ -5,33 +5,9 @@
   "display": "standalone",
   "background_color": "#101010",
   "theme_color": "#8E2DE2",
+  "orientation": "portrait",
   "description": "Official page for Chhechra Bandar Team.",
-  "icons": [
-    {
-      "src": "https://pub-1c1ee5cfcd4e4f979f7b377f41190793.r2.dev/icon_72.png",
-      "sizes": "72x72",
-      "type": "image/png"
-    },
-    {
-      "src": "https://pub-1c1ee5cfcd4e4f979f7b377f41190793.r2.dev/icon_96.png",
-      "sizes": "96x96",
-      "type": "image/png"
-    },
-    {
-      "src": "https://pub-1c1ee5cfcd4e4f979f7b377f41190793.r2.dev/icon_128.png",
-      "sizes": "128x128",
-      "type": "image/png"
-    },
-    {
-      "src": "https://pub-1c1ee5cfcd4e4f979f7b377f41190793.r2.dev/icon_144.png",
-      "sizes": "144x144",
-      "type": "image/png"
-    },
-    {
-      "src": "https://pub-1c1ee5cfcd4e4f979f7b377f41190793.r2.dev/icon_152.png",
-      "sizes": "152x152",
-      "type": "image/png"
-    },
+  "icons": [ 
     {
       "src": "https://pub-1c1ee5cfcd4e4f979f7b377f41190793.r2.dev/icon_192.png",
       "sizes": "192x192",
@@ -39,14 +15,23 @@
       "purpose": "any maskable"
     },
     {
-      "src": "https://pub-1c1ee5cfcd4e4f979f7b377f41190793.r2.dev/icon_384.png",
-      "sizes": "384x384",
-      "type": "image/png"
-    },
-    {
       "src": "https://pub-1c1ee5cfcd4e4f979f7b377f41190793.r2.dev/icon_512.png",
       "sizes": "512x512",
       "type": "image/png"
+    }
+   ],
+  "screenshots": [
+    {
+      "src": "https://i.ibb.co/DP6mFqKS/IMG-20251007-213426.jpg",
+      "type": "image/jpeg",
+      "sizes": "1080x1920",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "https://i.ibb.co/Q3SXY5hH/20251007-215440.jpg",
+      "type": "image/jpeg",
+      "sizes": "1080x1920",
+      "form_factor": "narrow"
     }
   ]
 }
