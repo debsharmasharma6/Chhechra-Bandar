@@ -269,11 +269,11 @@
 
 
 
-
-    <script>
+<script>
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/repository-name/sw.js') // এখানে repository-name পরিবর্তন করুন
+            // "your-repository-name" এর জায়গায় আপনার GitHub রিপোজিটরির আসল নাম লিখুন
+            navigator.serviceWorker.register('/your-repository-name/sw.js') 
                 .then(registration => {
                     console.log('ServiceWorker registration successful with scope: ', registration.scope);
                 })
@@ -282,7 +282,9 @@
                 });
         });
     }
-    </script>
+</script>
+    
+    
     
 </body>
 </html>
